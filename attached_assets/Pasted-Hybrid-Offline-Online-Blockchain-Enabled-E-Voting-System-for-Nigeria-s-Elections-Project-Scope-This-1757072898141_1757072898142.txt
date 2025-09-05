@@ -1,0 +1,168 @@
+Hybrid Offline–Online Blockchain-Enabled E-Voting System for Nigeria’s Elections
+Project Scope
+
+This project will design and prototype a hybrid offline–online blockchain-based e-voting system tailored to Nigeria’s electoral context (Presidential, Gubernatorial, National Assembly, State Assembly, Local Government). The system is research-grade, prioritizing open-source tools, low cost, reproducibility, and transparency.
+
+Key Constraints & Goals
+
+Scale: Support 1,000–10,000 real voters (not simulated).
+
+Hardware: Commodity laptops + webcams; optional Raspberry Pi for kiosk mode.
+
+Biometrics:
+
+Webcam-based face recognition with liveness detection.
+
+On-device matching only (no cloud).
+
+Only encrypted embeddings stored, never raw images.
+
+Blockchain:
+
+Permissioned ledger (Hyperledger Fabric, RAFT consensus).
+
+Store vote hashes + audit logs on-chain.
+
+Encrypted ballots stored off-chain.
+
+Offline-First:
+
+Voters can authenticate, vote, and receive receipts offline.
+
+Votes stored in tamper-evident local database (IndexedDB/SQLite).
+
+Syncs to blockchain once online.
+
+Privacy & Security:
+
+NDPR-style compliance (consent, opt-out, retention).
+
+Local store is hash-chained and signed (tamper-evident).
+
+Each vote produces a cryptographic receipt (SHA-256 hash).
+
+Deliverables:
+
+Fully reproducible open-source prototype (MIT/Apache).
+
+Clear setup, deployment, and verification documentation.
+
+Multi-Election Support
+Admin Side
+
+Authentication & Access
+
+Admin must log in with secure credentials (2FA optional) to access dashboard.
+
+Role-based access control for election officials.
+
+Election Management
+
+Create and configure new elections:
+
+Election type (Presidential, Gubernatorial, etc.).
+
+Election name, start/end dates, ballot structure.
+
+Manage electoral candidates:
+
+Add/remove political parties.
+
+Add/remove candidates under each party.
+
+Edit/update candidate details before election launch.
+
+Run multiple elections concurrently (e.g., Presidential + Senate).
+
+Monitoring Dashboard (with Charts)
+
+Multi-election overview with filters/tabs.
+
+Charts for:
+
+Voter turnout (by election).
+
+Offline vs. online votes.
+
+Node sync status.
+
+Biometric verification success/failure rates.
+
+Post-Election
+
+Close elections securely.
+
+Aggregate encrypted ballots and tally per election.
+
+Publish results with cryptographic proofs + receipts.
+
+Audit & Oversight
+
+Export logs, receipts, and blockchain verification toolkit.
+
+Election-specific tamper-evidence reports.
+
+User (Voter) Capabilities
+
+Authentication & Enrollment
+
+Webcam-based face recognition + liveness detection.
+
+Consent to data usage before proceeding.
+
+Voting Process
+
+Access all eligible elections (e.g., Presidential + National Assembly).
+
+Cast votes one by one; each encrypted and signed.
+
+Generate receipt hash for each ballot.
+
+Offline Handling
+
+Store votes securely offline until connectivity resumes.
+
+Sync votes automatically when online.
+
+Verification
+
+Verify receipts independently against blockchain records.
+
+Flows
+User Flow
+
+Open client app → Authenticate via webcam.
+
+View list of eligible elections → Cast votes for each ballot.
+
+Each vote encrypted → Signed → Stored locally → Receipt generated.
+
+Votes chained per election in tamper-evident database.
+
+When online → Votes + receipts synced to blockchain.
+
+Admin Flow
+
+Login to dashboard with secure credentials.
+
+Create/manage elections, parties, and candidates.
+
+Monitor progress with dashboard charts (multi-election).
+
+After election closes → Tally encrypted votes → Verify with blockchain.
+
+Publish results + provide receipts for independent verification.
+
+Deliverables
+
+Open-source prototype under MIT/Apache.
+
+Real webcam-based face recognition (not simulated).
+
+Admin dashboard with secure login, multi-election management, and interactive charts.
+
+Tamper-evident offline vote storage + blockchain verification.
+
+Documentation + reproducible setup scripts.
+
+Voter and auditor verification toolkit.
